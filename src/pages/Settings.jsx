@@ -1,3 +1,4 @@
+import NotificationToggle from "@/components/NotificationToggle";
 import { motion } from "framer-motion";
 
 const STORAGE_KEY = "pendulotron_form";
@@ -36,6 +37,8 @@ export default function Settings() {
           Effacer mes données sauvegardées
         </button>
       </motion.div>
+
+      <NotificationToggle />
     </div>
   );
 }
