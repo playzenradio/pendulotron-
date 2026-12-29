@@ -1,4 +1,4 @@
-name: CI
+name: APK
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -15,17 +15,36 @@ jobs:
         run: |
           if ls *.zip >/dev/null 2>&1; then
             unzip -o -q "$(ls *.zip | head -n1)" -d /tmp/projet
+            rm -rf src base44 public package-lock.json *.zip
             cp -a /tmp/projet/le-pendulotron-main/. .
-            rm *.zip
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
             git add -A
-            git commit -m "Ajout du code"
+            git commit -m "Version autonome"
             git push
           fi
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           package-manager-cache: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
       - run: npm install
       - run: npm run build
+      - run: npx cap add android
+      - name: Icone
+        run: |
+          cd android/app/src/main/res
+          rm -rf mipmap-anydpi-v26
+          for d in mipmap-*; do
+            rm -f $d/*
+            cp ../../../../../public/icon-192.png $d/ic_launcher.png
+            cp ../../../../../public/icon-192.png $d/ic_launcher_round.png
+          done
+      - run: cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Le-Pendulotron-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
