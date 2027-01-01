@@ -1,5 +1,1 @@
-{
-  "appId": "com.playzenradio.pendulotron",
-  "appName": "Le Pendulotron",
-  "webDir": "dist"
-}
+{ "appId": "com.playzenradio.pendulotron", "appName": "Le Pendulotron", "webDir": "dist" }

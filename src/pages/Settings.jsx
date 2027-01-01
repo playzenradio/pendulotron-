@@ -1,5 +1,6 @@
-import NotificationToggle from "@/components/NotificationToggle";
 import { motion } from "framer-motion";
+
+import { clearResult } from "@/lib/countdown";
 
 const STORAGE_KEY = "pendulotron_form";
 
@@ -31,14 +32,12 @@ export default function Settings() {
       >
         <h2 className="font-cinzel text-gold text-lg tracking-wide">Données</h2>
         <button
-          onClick={() => { localStorage.removeItem(STORAGE_KEY); alert("Données effacées."); }}
+          onClick={() => { localStorage.removeItem(STORAGE_KEY); clearResult(); alert("Données effacées."); }}
           className="w-full py-3 rounded-xl border border-border text-muted-foreground text-sm font-medium hover:border-yellow-600/40 hover:text-foreground transition-colors select-none"
         >
           Effacer mes données sauvegardées
         </button>
       </motion.div>
-
-      <NotificationToggle />
     </div>
   );
 }

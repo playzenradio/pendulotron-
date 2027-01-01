@@ -31,7 +31,7 @@ export default function Layout() {
       >
         {showBack && (
           <button
-            onClick={() => navigate(-1)}
+            onClick={() => navigate("/")}
             className="absolute left-3 flex items-center gap-1 text-gold text-sm font-medium select-none"
           >
             <ChevronLeft size={20} />

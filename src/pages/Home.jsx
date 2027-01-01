@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { saveResult } from "../lib/countdown";
 import DeathForm from "../components/DeathForm";
-
-const RESULT_KEY = "pendulotron_result";
 
 export default function Home() {
   const [now, setNow] = useState(new Date());
@@ -19,7 +18,7 @@ export default function Home() {
   }, []);
 
   const handleResult = (result) => {
-    sessionStorage.setItem(RESULT_KEY, JSON.stringify(result));
+    saveResult(result);
     navigate("/result");
   };
 
