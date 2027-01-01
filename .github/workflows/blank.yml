@@ -15,12 +15,12 @@ jobs:
         run: |
           if ls *.zip >/dev/null 2>&1; then
             unzip -o -q "$(ls *.zip | head -n1)" -d /tmp/projet
-            rm -rf src base44 public package-lock.json *.zip
+            rm -rf src base44 public scripts android-native package-lock.json *.zip
             cp -a /tmp/projet/le-pendulotron-main/. .
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
             git add -A
-            git commit -m "Version autonome"
+            git commit -m "Compte a rebours"
             git push
           fi
       - uses: actions/setup-node@v5
@@ -34,6 +34,7 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npx cap add android
+      - run: node scripts/prepare-android.mjs
       - name: Icone
         run: |
           cd android/app/src/main/res
